@@ -1,0 +1,59 @@
+# masaninc — .skills system config.
+# Every value below traces to a real repo file (see `sources`).
+
+project: masaninc
+version: 0.1.0
+root_index: SKILLS.md
+config: .skills/config.yaml
+
+sources:
+  - SKILLS.md
+  - CONTRIBUTING.md
+  - README.md
+  - AGENTS.md
+  - docs/ARCHITECTURE.md
+  - docs/SETUP.md
+  - .muse/skills/masaninc/SKILL.md
+  # No manifest exists: no package.json, no build config, no test config,
+  # no lint config, no vercel.json (Vercel is dashboard-configured).
+
+paths:
+  rules:
+    - .skills/rules/coding-standards.md
+    - .skills/rules/testing-guidelines.md
+    - .skills/rules/security-rules.md
+  agents:
+    - .skills/agents/code-reviewer.md
+    - .skills/agents/test-generator.md
+    - .skills/agents/refactor-specialist.md
+    - .skills/agents/security-auditor.md
+  prompts:
+    - .skills/prompts/adr-generator.prompt.md
+    - .skills/prompts/bug-analysis.prompt.md
+    - .skills/prompts/skills/masaninc.md
+  docs:
+    - SKILLS.md
+    - CONTRIBUTING.md
+    - README.md
+    - AGENTS.md
+    - docs/ARCHITECTURE.md
+    - docs/SETUP.md
+    # No CHANGELOG.md, no docs/adr/, no architecture/guides/runbooks dirs.
+
+gates:
+  # Manual gate: no automated test, build, or lint command exists.
+  # All must pass before submitting (CONTRIBUTING.md).
+  - command: python3 -m http.server 8000 + curl / /about/ /services/ /contact/ /styles.css
+    note: local preview; all five URLs must return HTTP 200 (docs/SETUP.md)
+  - command: grep -c "aria-current" index.html about/index.html services/index.html contact/index.html
+    note: each file must print 1 — exactly one active nav link per page
+  - command: grep -riE "residential assisted|RAL|caregiver|resident|Arizona|assisted living" --include="*.html" .
+    note: zero real hits — copy stays generic ("General" on contact page is a false positive)
+  - command: grep -c "data:image" styles.css
+    note: must print 1 when styles.css changed — logo data URI appears exactly once
+
+schedules: [] # no scheduled jobs; static site with no backend.
+
+protected: [] # no path is fully off-limits; the binding restrictions are
+  # content prohibitions in CONTRIBUTING.md ("What not to change"):
+  # generic copy, no team page, no backend, no secrets, no invented deploy config.
