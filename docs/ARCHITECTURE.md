@@ -7,7 +7,7 @@ and one shared stylesheet, served by Vercel. There is no framework, no
 build step, no JavaScript, no backend, no database, and no environment
 variables. The entire site is the files in this repo.
 
-- Live: https://masaninc.com
+- Live: https://www.masaninc.com (`masaninc.com` redirects there)
 - Repo: `patron29/masaninc`, default branch `main`
 - Hosting: Vercel (no framework preset, no build command, no output
   directory, no env vars; configured in the Vercel dashboard — there
@@ -27,8 +27,11 @@ variables. The entire site is the files in this repo.
 ├── favicon-16x16.png
 ├── favicon-32x32.png
 ├── apple-touch-icon.png
+├── logo.png             # used by styles.css
+├── robots.txt
+├── sitemap.xml
 ├── README.md
-├── AGENTS.md
+├── SKILLS.md            # entry point for AI assistants; rules in .skills/
 ├── CONTRIBUTING.md
 └── docs/
     ├── ARCHITECTURE.md   # this file
@@ -58,8 +61,8 @@ copied verbatim into all four pages by hand.
 
 Consequence: any header, footer, or nav change must be applied to all
 four pages in the same commit, or the pages drift apart. There is no
-automated check for this — it is a manual discipline (see the
-verification checklist in `AGENTS.md`).
+automated check for this — it is a manual discipline (see the checks in
+[CONTRIBUTING.md](../CONTRIBUTING.md)).
 
 ## How shared styles work
 
@@ -113,10 +116,10 @@ and no third-party service involved.
 ## Deployment target
 
 Vercel serves the repo as-is. Push to `main` triggers an automatic
-deploy to the custom domain masaninc.com. Because there is no build
+deploy to www.masaninc.com. Because there is no build
 step, what is in the repo is exactly what is served — a bad commit is
-live within moments, which is why local verification (serve the folder,
-load all four pages) is the only gate before pushing. See
+live within moments. Check locally and on the pull request's preview before
+merging. See
 `docs/SETUP.md` for the flow.
 
 ## Known gaps (minor, deliberate or deferred)
@@ -124,7 +127,8 @@ load all four pages) is the only gate before pushing. See
 - Link previews have a title and text but no picture. The share image is
   an open owner decision (`logo.png` is black on transparent, so it
   disappears on dark backgrounds). No `theme-color`.
-- No automated tests, linting, or CI of any kind.
+- No automated tests or linting of the pages. The only CI check,
+  `skills-validate`, covers the assistant files.
 - The GitHub repo description mentions "residential assisted living
   homes" while the site copy deliberately does not. That is intentional
   per the owner's instruction, not a discrepancy to fix.

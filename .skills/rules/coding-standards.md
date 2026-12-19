@@ -1,72 +1,93 @@
-# Coding standards — masaninc
+# Coding standards
 
-Always-on rules for every change. Each rule traces to the repo file
-named with it.
+Style, naming and the habits that keep this codebase easy to change. The
+first section holds for any language. The last section is where this
+project records its own conventions.
 
-## Language and strictness
+## Style and naming
 
-- HTML + CSS only. GitHub reports the repo language as HTML; there is
-  no JavaScript, no framework, no build step (file: `AGENTS.md`,
-  `docs/ARCHITECTURE.md`). Keep it that way — if a task seems to need
-  a framework, build tool, or backend, stop and ask the owner.
-- No lint gate exists: there is no linter and no lint config. The
-  strictness gate is the manual checklist in `CONTRIBUTING.md`
-  ("Checks to run before submitting") — all of it must pass.
-- Change only the files the task needs. No re-architecting, renames,
-  or reformatting of untouched files. Check `git status` and `git diff`
-  before writing so you do not clobber another agent's edits
-  (file: `AGENTS.md`).
+- **CS-01** — The formatter and linter configuration in the repository is
+  the authority on style. Run them; do not argue with them, and do not
+  hand-format against them.
+- **CS-02** — Match the file you are in: its naming, its layout, its error
+  handling, its test style. Consistency with neighbours beats personal
+  preference.
+- **CS-03** — Name things for what they mean in the problem, not for their
+  type or their history. Spell words out. Use the unit in the name when a
+  number has one (`timeoutMs`, `price_cents`).
+- **CS-04** — Never weaken a compiler, type-checker or linter setting. A
+  suppression is a last resort, covers one line, and carries a comment
+  saying why it is safe.
 
-## Imports and module layout
+## Structure
 
-- No modules, no imports, no templating. The header and footer markup
-  is copied by hand into all four pages; any header, footer, or nav
-  change must be made on all four pages in the same commit
-  (files: `AGENTS.md`, `CONTRIBUTING.md`).
-- All internal links are root-relative (`/`, `/about/`, `/services/`,
-  `/contact/`, `/styles.css`). Keep them that way; relative links break
-  when a page moves a level deeper (file: `AGENTS.md`).
-- One shared stylesheet: every page links `/styles.css`. No per-page
-  CSS, no preprocessor, no minification. Sections in order: base/reset,
-  Header, logo rules, Hero, Sections, Cards, Approach / belief list,
-  CTA band, Contact, Footer (file: `docs/ARCHITECTURE.md`).
-- There are zero `<img>` tags. The logo is a CSS background image: `/logo.png`
-  in the shared `.brand-logo, .hero-logo` rule in `styles.css`. Never embed it.
+- **CS-05** — A function does one thing. Keep decisions (pure code) apart
+  from actions (network, disk, clock, database) so the decisions can be
+  tested without the actions.
+- **CS-06** — Check data where it enters the system: requests, files,
+  environment, third-party responses. Check its type, its size and its
+  range. Past that boundary, trust the types.
+- **CS-07** — Handle an error where something useful can be done about it.
+  Never swallow one. An empty `catch` or a bare `except` needs a comment
+  that says why ignoring it is correct.
+- **CS-08** — Anything that can be retried or delivered twice must be safe
+  to run twice. A check followed by a write on shared state needs a guard:
+  a unique constraint, a transaction or a conditional update.
+- **CS-09** — Set a timeout on every call that leaves the process.
+- **CS-10** — Configuration comes from the environment or a config file,
+  never from constants scattered through the code. No value that differs
+  between environments is hard-coded.
 
-## Domain conventions
+## Values that are easy to get wrong
 
-Each convention below is enforced with the file evidence named:
+- **CS-11** — Money that is charged or stored is an integer count of the
+  smallest unit (cents), with its currency. Never floating point. Formatting
+  happens at display time only.
+- **CS-12** — Store instants in UTC and convert at the edge. Name the time
+  zone whenever a calendar date depends on one. Ranges are half-open: start
+  included, end excluded.
+- **CS-13** — Build SQL, shell commands, HTML and file paths with the
+  library's safe interface (parameters, argument lists, escaping, path
+  joins), never by gluing strings together (see SEC-04).
 
-- **Nav active state:** the current page's nav link carries
-  `class="active"` **and** `aria-current="page"`. Exactly one per page
-  (evidence: `index.html` header nav; check with
-  `grep -c "aria-current"` — each page prints `1`).
-- **Logo sizes:** `.brand-logo` is 52 x 43 px (header); `.hero-logo`
-  is 190 x 157 px (hero). Size rules live in each class; `/logo.png`
-  is set only in the shared rule (evidence: `styles.css`).
-- **No dead CSS:** if a component leaves the HTML, its CSS leaves in
-  the same change (evidence: team selectors `.team-grid`, `.team-card`,
-  `.avatar`, `.btn-ghost` deleted Dec 5, 2026 — do not restore them).
-- **Copy stays generic:** the site says nothing about what the company
-  does. Never add residential assisted living, RAL, residents,
-  caregivers, care homes, assisted living, or any state name including
-  Arizona. Owner instruction, not an omission (evidence:
-  `CONTRIBUTING.md` "What not to change").
-- **No team page:** removed in commit `8a3f3a8`. No team page, no
-  staff/partner names, no team CSS (evidence: `CONTRIBUTING.md`).
-- **New page scaffold:** create `newpage/index.html` copying the
-  header/footer from an existing page, add it to the nav on every page
-  (with `aria-current="page"` on its own link), link `/styles.css` and
-  all five favicon assets, give it a unique `<title>` and meta
-  description (evidence: `.muse/skills/masaninc/SKILL.md`).
+## Hygiene
 
-## Third-party usage limits
+- **CS-14** — No dead code, commented-out code, debug output or stray
+  `TODO` without an owner in a commit.
+- **CS-15** — A comment says why, not what. When you change code, fix or
+  delete the comments it makes untrue.
+- **CS-16** — Add a dependency only when the standard library and existing
+  dependencies cannot reasonably do the job. Say why in the commit message.
+  Commit the lockfile, or pin exact versions where there is none.
+- **CS-17** — Logs carry a scope and an identifier, never a secret and never
+  personal data (see SEC-12).
+- **CS-18** — Do not change a public interface (an API route, a command, a
+  file format, a database column other code reads) without updating every
+  caller and recording it in `CHANGELOG.md`.
 
-- No third parties at all: zero external `http(s)` links, no SDKs, no
-  fonts, no analytics, no dependencies (evidence: `AGENTS.md`).
-- Contact is email only (`mailto:info@masaninc.com`). No form, no
-  backend, no third-party service (evidence: `README.md`).
-- Hosting is Vercel with no framework preset, no build command, no
-  output directory, no env vars — configured in the Vercel dashboard.
-  There is no `vercel.json`; do not invent deploy config
-  (evidence: `docs/ARCHITECTURE.md`).
+## This project's conventions
+
+- **CS-19** — Plain HTML and one stylesheet. A framework, build tool,
+  dependency, script or form is the owner's decision; do not add one to solve
+  a task.
+- **CS-20** — The wording is general on purpose: it does not say which
+  business the company is in, and names no staff or partners. The list of what
+  to leave out is under "What not to change" in
+  [CONTRIBUTING.md](../../CONTRIBUTING.md). Do not make the text more specific,
+  and do not add claims.
+- **CS-21** — The header and footer are copied by hand into all four pages. A
+  change to either goes into all four in one commit.
+- **CS-22** — On each page exactly one menu link, the current page, has
+  `class="active"` and `aria-current="page"`.
+- **CS-23** — Links between pages start with `/` (`/about/`, `/styles.css`).
+  Only the `canonical`, `og:url` and `sitemap.xml` addresses are complete, on
+  `https://www.masaninc.com`.
+- **CS-24** — Each page has its own title and description, repeated in
+  `og:title` and `og:description`. Change them together.
+- **CS-25** — A new page is a folder with an `index.html`. It gets the full
+  `<head>` of an existing page, a menu link on every page and a line in
+  `sitemap.xml`.
+- **CS-26** — There are no `<img>` tags. The logo is `logo.png`, named once in
+  `styles.css` in the `.brand-logo, .hero-logo` rule. Do not embed it in the
+  stylesheet: that held up every page.
+- **CS-27** — When a part leaves the HTML, its CSS leaves in the same change.

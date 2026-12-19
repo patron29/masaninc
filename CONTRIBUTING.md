@@ -2,7 +2,9 @@
 
 This is a small static site (HTML + CSS, no build step, hosted on Vercel).
 Contributions are welcome, but the site's copy rules are strict and
-deliberate — read the "What not to change" section before you start.
+deliberate — read the "What not to change" section before you start. The
+numbered rules are in [`.skills/rules/`](.skills/rules); AI assistants start at
+[SKILLS.md](SKILLS.md).
 
 ## Getting started
 
@@ -23,26 +25,36 @@ deliberate — read the "What not to change" section before you start.
   `Add aria-current to active nav links`, `Remove dead team CSS`.
   No emoji, no "WIP" commits on `main`.
 - Push to `main` only when the owner has asked for a deploy. Vercel
-  auto-deploys every push to `main` straight to masaninc.com, and there
-  is no staging environment.
+  auto-deploys every push to `main` straight to the live site. A pull request
+  gets its own preview address from Vercel.
 
 ## Checks to run before submitting
 
-There is no build, test suite, or linter. Run the manual checks in
-`AGENTS.md` ("How to verify a change") and confirm all of them:
+There is no build, test suite or linter for the pages. With the site running
+on port 8000 (`python3 -m http.server 8000`), run this from the repository
+folder in a second terminal:
 
-1. Serve the folder locally and load all four pages (`/`, `/about/`,
-   `/services/`, `/contact/`) plus `/styles.css` — all HTTP 200.
-2. Every page's nav links to all four pages; exactly one nav link per
-   page carries `aria-current="page"` (the current page).
-3. No new external links and no new `<img>` tags, unless the change is
-   deliberately about the logo approach.
-4. Copy is still generic — see "What not to change" below. Grep for
-   `residential assisted|RAL|caregiver|resident|Arizona|assisted living`
-   and confirm zero real hits (the word "General" on the contact page
-   contains "ral" and is a false positive).
-5. If you touched `styles.css`, `/logo.png` appears exactly once
-   (`grep -c "logo.png" styles.css` prints `1`).
+```bash
+# Every line ends in 200
+for p in / /about/ /services/ /contact/ /styles.css /logo.png; do curl -s -o /dev/null -w "$p %{http_code}\n" "http://localhost:8000$p"; done
+# Each page prints 1
+grep -c 'aria-current="page"' index.html about/index.html services/index.html contact/index.html
+# Prints nothing
+grep -niwE "residential assisted|RAL|caregivers?|residents?|Arizona|assisted living" index.html about/index.html services/index.html contact/index.html
+# Prints 1
+grep -c "logo.png" styles.css
+# The assistant files agree with each other
+python3 .skills/scripts/validate.py
+```
+
+Then confirm by eye:
+
+1. Every page's menu links to all four pages.
+2. There is no new outside link and no `<img>` tag, unless that was the task.
+3. A changed title or description is the same in `og:title` and
+   `og:description`. A new page is in `sitemap.xml`.
+4. A change a visitor could notice has a line under `## [Unreleased]` in
+   [CHANGELOG.md](CHANGELOG.md).
 
 ## What not to change
 
@@ -52,6 +64,7 @@ These are owner instructions, not oversights. Do not "fix" them.
   about what the company does. Never add mentions of residential
   assisted living, RAL, residents, caregivers, care homes, assisted
   living, or any state name (including Arizona).
+  TODO(owner): the About page names the state the company is registered in. Keep it, or take it out?
 - **Do not re-add a team page.** The team page was removed
   (commit `8a3f3a8`). Do not add a team page, staff names, partner
   names, or team CSS (`.team-grid`, `.team-card`, `.avatar` were
@@ -78,3 +91,8 @@ These are owner instructions, not oversights. Do not "fix" them.
   commit.
 - If you remove a component from the HTML, remove its CSS in the same
   change. No dead selectors.
+
+## Reporting a security problem
+
+Do not open a public issue. Write to the contact address on the site, and leave
+out any secret value.

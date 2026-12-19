@@ -1,44 +1,46 @@
-# ADR generator prompt — masaninc
+# Draft a decision record
 
-Draft a new Architecture Decision Record from a proposal. Fill the
-variables, then run the steps in order.
+Turn a proposal into an Architecture Decision Record (ADR) in `docs/adr/`.
+Rule DOC-07 says when one is needed.
 
-Note: this repo has no `docs/adr/` directory and no ADR process today.
-The storage location for the finished ADR is `TODO(owner)` until the
-owner adopts one — draft the content, then ask where to file it.
+## Inputs
 
-## Variables
-
-- `PROPOSAL`: the decision to record, in one paragraph.
-- `STATUS`: `Proposed` (flip to `Accepted` when agreed).
-- `DATE`: today's date, YYYY-MM-DD.
-- `NUMBER`: next free ADR number (see step 2), or `TODO(owner)` if the
-  owner has not adopted ADR numbering yet.
+- `proposal`: the decision to record, in a paragraph. What is being chosen,
+  and what prompted it.
+- `status`: `Proposed` unless the owner has already agreed, then `Accepted`.
+- `supersedes` (optional): the number of the record this one replaces.
 
 ## Steps
 
-1. Read `docs/ARCHITECTURE.md`, `docs/SETUP.md`, `AGENTS.md`,
-   `CONTRIBUTING.md`, `SKILLS.md`, and
-   `.muse/skills/masaninc/SKILL.md` before drafting. Every path, URL,
-   and convention in the ADR must come from those files or from source
-   you open — never invent; mark anything uncertain as TODO(owner).
-2. If the owner has adopted `docs/adr/`: pick the next free ADR number
-   (highest `NNNN` in the index plus one, zero-padded to 4 digits).
-   Otherwise NUMBER stays `TODO(owner)`.
-3. Draft the ADR with exactly these sections:
-   `Status / Date / Context / Decision / Consequences / Alternatives
-   considered`. Status starts as `STATUS`.
-4. In Context, describe the forces using real evidence: cite the pages,
-   `styles.css` rules, links, and conventions involved.
-5. In Decision, state the concrete mechanism: which of the four pages,
-   `styles.css`, favicon assets, or docs change. For superseding ADRs,
-   name the superseded ADR number explicitly.
-6. In Consequences, include operational follow-through: manual-gate
-   re-verification, header/footer fan-out to all four pages if shared
-   markup changed, and doc updates the decision requires.
-7. In Alternatives, record at least one rejected option with the reason
-   it lost. Do not propose architectures the repo has rejected (no
-   backend, no framework, no build step — check the owner prohibitions
-   in `CONTRIBUTING.md` first).
-8. Report the drafted ADR content and the storage question for the
-   owner; file it only once the owner confirms where ADRs live.
+1. Read `docs/adr/README.md` and `docs/adr/template.md`. Read every existing
+   record that touches the same area, and the architecture pages if the
+   project has them.
+2. If an existing record already decided this, stop and say so. A changed
+   decision needs a new record that supersedes the old one (DOC-08); it is
+   never an edit.
+3. Take the next number: the highest `NNNN` in `docs/adr/` plus one, four
+   digits. Name the file `NNNN-short-title.md` in lowercase with hyphens.
+4. Copy the template and fill in every section:
+   - **Context**: the forces that make a decision necessary. Cite the real
+     files, routes, tables and numbers involved. No solution yet.
+   - **Decision**: what will be done, stated as a fact in the present tense,
+     with the mechanism: which parts change and how.
+   - **Consequences**: what gets easier, what gets harder, and what now has
+     to be done because of this: migrations, tests, documents, operations.
+   - **Alternatives considered**: at least one real alternative, and the
+     specific reason it lost. "Do nothing" counts when it was a live option.
+5. Write every fact from a file you opened (AC-02). Mark anything only the
+   owner knows as an open question for them, as DOC-02 describes.
+6. Set the date to today as `YYYY-MM-DD`.
+7. Add a row for the record to the index table in `docs/adr/README.md`.
+8. If this record supersedes another: change the old record's status line
+   to `Superseded by [NNNN](NNNN-short-title.md)`, change nothing else in
+   it, and update its row in the index.
+9. Run `python3 .skills/scripts/validate.py` and fix what it reports.
+
+## Output
+
+- The new file's path, with its status.
+- The index row you added, and any record you marked superseded.
+- Open questions for the owner, if any.
+- The validator result.
