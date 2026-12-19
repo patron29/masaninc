@@ -24,7 +24,7 @@ asked to close a named verification gap.
 
 - [ ] Header/footer drift: all four pages byte-identical on shared markup.
 - [ ] Nav active state: exactly one `aria-current="page"` per page.
-- [ ] Logo data URI duplicated in `styles.css` (must appear exactly once).
+- [ ] Logo embedded in `styles.css` again (use `/logo.png`, exactly once).
 - [ ] Dead CSS selectors left behind after an HTML removal.
 - [ ] Copy specificity creeping in (RAL/caregiver/state-name terms).
 

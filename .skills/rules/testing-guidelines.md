@@ -30,15 +30,15 @@ Verification is the manual gate below, from `AGENTS.md`,
 - Copy: still generic — grep for `residential assisted|RAL|caregiver|
   resident|Arizona|assisted living` shows zero real hits (the word
   "General" on the contact page contains "ral" and is a false positive).
-- CSS: if `styles.css` changed, the logo data URI appears exactly once
-  (`grep -c "data:image" styles.css` prints `1`); no dead selectors remain.
+- CSS: if `styles.css` changed, `/logo.png` appears exactly once
+  (`grep -c "logo.png" styles.css` prints `1`); no dead selectors remain.
 
 ## Baseline
 
 - No automated suite exists, so there is no pass/fail baseline to keep
   green. The standing equivalent, spot-checked Dec 12, 2026: zero
   `<img>` tags; `aria-current` exactly once per page on all four pages;
-  `styles.css` 51,760 bytes with exactly one `data:image` occurrence.
+  `styles.css` about 5 KB with exactly one `logo.png` occurrence.
 - Run the full manual gate before submitting — all five checks above
   must pass. There is nothing to delete or skip to make a suite pass.
 

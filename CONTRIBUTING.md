@@ -41,8 +41,8 @@ There is no build, test suite, or linter. Run the manual checks in
    `residential assisted|RAL|caregiver|resident|Arizona|assisted living`
    and confirm zero real hits (the word "General" on the contact page
    contains "ral" and is a false positive).
-5. If you touched `styles.css`, the logo data URI appears exactly once
-   (`grep -c "data:image" styles.css` prints `1`).
+5. If you touched `styles.css`, `/logo.png` appears exactly once
+   (`grep -c "logo.png" styles.css` prints `1`).
 
 ## What not to change
 
@@ -60,7 +60,7 @@ These are owner instructions, not oversights. Do not "fix" them.
   email only (`info@masaninc.com`). The static setup is deliberate.
 - **Do not add secrets or environment variables.** There are none in
   this repo and none should ever be added.
-- **Do not duplicate the logo data URI.** It lives once, in the shared
+- **Do not embed the logo in the stylesheet.** `/logo.png` is used once, in the shared
   `.brand-logo, .hero-logo` rule in `styles.css`.
 - **Do not change the deployment setup in the repo.** There is no
   `vercel.json` and no build config; Vercel is configured in the

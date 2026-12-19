@@ -54,8 +54,8 @@ to `main` — **never push unless the task explicitly says to.**
 - Nav active state: current link carries `class="active"` **and**
   `aria-current="page"`; exactly one per page.
 - Links are root-relative (`/about/`, `/styles.css`).
-- Logo is CSS, not an image tag: zero `<img>` tags; one base64 data URI
-  in the shared `.brand-logo, .hero-logo` rule. Never duplicate it.
+- Logo is CSS, not an image tag: zero `<img>` tags; `/logo.png` in
+  the shared `.brand-logo, .hero-logo` rule. Never embed it.
 - No dead CSS: component leaves HTML, its CSS leaves too.
 - Copy stays deliberately generic (see prohibitions); commit messages
   short, imperative, one change per commit.
@@ -67,7 +67,7 @@ to `main` — **never push unless the task explicitly says to.**
    `aria-current="page"` per page.
 3. No new external links, no new `<img>` tags.
 4. Copy still generic (generic-copy grep: zero real hits).
-5. If `styles.css` changed: logo data URI appears exactly once.
+5. If `styles.css` changed: `/logo.png` appears exactly once.
 
 ## What NOT to do
 
@@ -79,7 +79,5 @@ to `main` — **never push unless the task explicitly says to.**
 
 ## Known deferred gaps (owner-undecided, do not add unasked)
 
-No Open Graph / Twitter Card tags, no `theme-color`, no `robots.txt`,
-no `sitemap.xml` (per `docs/ARCHITECTURE.md`). Share image undecided:
-`apple-touch-icon.png` (180x180) is the only raster logo and is small
-for social sharing.
+No share image for link previews and no `theme-color` (per
+`docs/ARCHITECTURE.md`).
