@@ -69,7 +69,7 @@ Every page links the same stylesheet:
 <link rel="stylesheet" href="/styles.css">
 ```
 
-`styles.css` (191 lines, ~52 KB as of Dec 5, 2026) is the only CSS in
+`styles.css` (191 lines, ~5 KB) is the only CSS in
 the repo. Its sections, in order: base/reset, Header, logo rules,
 Hero, Sections, Cards, Approach / belief list, CTA band, Contact,
 Footer. There is no CSS preprocessor, no minification, and no
@@ -78,19 +78,18 @@ per-page stylesheet.
 ### The logo
 
 There are zero `<img>` tags anywhere in the site. The MASAN logo is a
-CSS background image, embedded in `styles.css` as a base64 PNG data
-URI. The URI appears exactly once, in a shared rule:
+CSS background image, `/logo.png`, loaded in one
+shared rule:
 
 ```css
 .brand-logo, .hero-logo {
-  /* background-image (the single data URI), size, repeat, position */
+  /* background-image (/logo.png), size, repeat, position */
 }
 ```
 
 `.brand-logo` (header, 52 x 43 px) and `.hero-logo` (hero, 190 x 157 px)
-keep only their own size/margin rules. Before Dec 5, 2026 the URI was
-duplicated in both classes and the file was ~99 KB; the dedupe roughly
-halved it. Do not duplicate the URI again. The five favicon files
+keep only their own size/margin rules. It used to be embedded
+in the stylesheet, which made every page wait for it. The five favicon files
 (`favicon.svg`, `favicon.ico`, `favicon-16x16.png`,
 `favicon-32x32.png`, `apple-touch-icon.png`) are separate raster/vector
 assets referenced by `<link>` tags on every page — they are not the
@@ -122,10 +121,9 @@ load all four pages) is the only gate before pushing. See
 
 ## Known gaps (minor, deliberate or deferred)
 
-- No Open Graph / Twitter Card tags, no `theme-color`, no `robots.txt`,
-  no `sitemap.xml`. These are optional additions; if added, they need
-  an owner decision on the share image (`apple-touch-icon.png` at
-  180x180 is the only raster logo and is small for social sharing).
+- Link previews have a title and text but no picture. The share image is
+  an open owner decision (`logo.png` is black on transparent, so it
+  disappears on dark backgrounds). No `theme-color`.
 - No automated tests, linting, or CI of any kind.
 - The GitHub repo description mentions "residential assisted living
   homes" while the site copy deliberately does not. That is intentional
