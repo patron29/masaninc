@@ -29,6 +29,8 @@ no package.json, and no environment variables.
   `/styles.css`
 - `favicon.svg`, `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`,
   `apple-touch-icon.png` — favicon assets, referenced on every page
+- `logo.png` — the MASAN logo, used by `styles.css`
+- `robots.txt`, `sitemap.xml` — for search engines
 - `README.md` — short repo overview (accurate; keep it that way)
 - `docs/` — architecture and setup notes
 - `CONTRIBUTING.md` — branch/commit conventions and what not to change
@@ -53,22 +55,22 @@ Every page carries the same header and footer markup, copied by hand
 - Every page has `lang="en"`, charset, viewport, a unique `<title>`,
   a unique meta description, and all five favicon links.
 - There are zero `<img>` tags anywhere. The MASAN logo is a CSS
-  background image, embedded in `styles.css` as a base64 data URI
-  (see below). There are zero external `http(s)` links.
+  background image, `/logo.png` (see below). The only absolute URLs are the
+  canonical, `og:url` and sitemap addresses, on `https://www.masaninc.com`
+  (the address the live site redirects to).
 
 ## styles.css
 
-Single shared stylesheet (191 lines, ~52 KB as of Dec 5, 2026).
+Single shared stylesheet (191 lines, ~5 KB).
 Sections, in order: base/reset, Header, logo rules, Hero, Sections,
 Cards, Approach / belief list, CTA band, Contact, Footer.
 
-- The logo: one base64 PNG data URI, shared by a combined
+- The logo: `/logo.png`, loaded once by a combined
   `.brand-logo, .hero-logo` rule (background image/size/repeat/position).
   `.brand-logo` keeps only its own size (52 x 43 px); `.hero-logo` keeps
-  only its size (190 x 157 px) and margin. Do **not** duplicate the data
-  URI again: the file was ~99 KB before the dedupe (Dec 5, 2026) and
-  roughly half of it was the duplicated logo. If the logo changes,
-  replace the single URI in the shared rule.
+  only its size (190 x 157 px) and margin. Do **not**
+  embed it in the stylesheet again: it held up every page. If the logo
+  changes, replace `logo.png`.
 - Dead CSS from the removed team page (`.team-grid`, `.team-card`,
   `.avatar`, `.team-card .role`, `.btn-ghost`) was deleted Dec 5, 2026.
   Do not re-add selectors no page uses. If you remove a component from
@@ -119,8 +121,11 @@ Checklist before calling a change done:
    resident|Arizona|assisted living` and confirm zero real hits
    (the word "General" on the contact page contains "ral" and is a
    false positive).
-5. If you touched `styles.css`, confirm the logo data URI still appears
-   exactly once (`grep -c "data:image" styles.css` should print `1`).
+5. If you touched `styles.css`, confirm `/logo.png` appears
+   exactly once (`grep -c "logo.png" styles.css` should print `1`).
+6. If you change a title or description, change `og:title` and
+   `og:description` on the same page too. A new page also goes in
+   `sitemap.xml`.
 
 ## Deployment
 

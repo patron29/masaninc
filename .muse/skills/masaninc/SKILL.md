@@ -29,7 +29,7 @@ index.html            # Home            -> /
 about/index.html      # About           -> /about/
 services/index.html   # Services        -> /services/
 contact/index.html    # Contact         -> /contact/
-styles.css            # single shared stylesheet (191 lines, ~52 KB)
+styles.css            # single shared stylesheet (191 lines, ~5 KB)
 favicon.svg / favicon.ico / favicon-16x16.png / favicon-32x32.png
 apple-touch-icon.png  # favicon assets, referenced on every page
 README.md             # short overview (accurate)
@@ -83,11 +83,10 @@ the task explicitly says to.** Local changes only by default.
   Hero, Sections, Cards, Approach / belief list, CTA band, Contact,
   Footer.
 - **The logo is CSS, not an image tag.** There are zero `<img>` tags.
-  The logo is a base64 PNG data URI in `styles.css`, appearing exactly
-  once in a shared `.brand-logo, .hero-logo` rule. `.brand-logo` is
+  The logo is `/logo.png`, used once in a shared
+  `.brand-logo, .hero-logo` rule. `.brand-logo` is
   52 x 43 px (header); `.hero-logo` is 190 x 157 px (hero). Never
-  duplicate the URI — the file was ~99 KB before the Dec 5, 2026
-  dedupe and roughly half of it was the duplicated logo.
+  embed it in the stylesheet.
 - **No dead CSS.** If a component leaves the HTML, its CSS leaves in
   the same change.
 - **Change only the files the task needs.** Check `git status` and
@@ -105,17 +104,15 @@ the task explicitly says to.** Local changes only by default.
   commit. Verify exactly one `aria-current="page"` per page
   (`grep -c "aria-current" *.html */index.html` — each file should
   print `1`).
-- **CSS change:** edit `styles.css` only. Verify the logo data URI
-  still appears exactly once (`grep -c "data:image" styles.css`
-  should print `1`) and all four pages still load.
+- **CSS change:** edit `styles.css` only. Verify `/logo.png`
+  appears exactly once (`grep -c "logo.png" styles.css` should print `1`) and all four pages still load.
 - **New page:** create `newpage/index.html` copying the header/footer
   from an existing page, add it to the nav on all four pages plus
   itself (with `aria-current="page"` on its own link), link
   `/styles.css` and all five favicon assets, give it a unique
   `<title>` and meta description. Do not invent a new nav structure.
 - **Favicon/logo change:** favicon files are standalone assets
-  referenced by `<link>` tags on every page; the CSS logo is the single
-  data URI in the shared rule. Replace one or the other, not both, and
+  referenced by `<link>` tags on every page; the CSS logo is `logo.png`. Replace one or the other, not both, and
   verify every page after.
 
 ## Verification checklist (before calling any change done)
@@ -129,7 +126,7 @@ the task explicitly says to.** Local changes only by default.
    resident|Arizona|assisted living"` across the HTML — zero real hits
    (the word "General" on the contact page contains "ral" and is a
    false positive).
-5. If `styles.css` changed: logo data URI appears exactly once.
+5. If `styles.css` changed: `/logo.png` appears exactly once.
 
 ## What NOT to do
 
@@ -161,11 +158,8 @@ the task explicitly says to.** Local changes only by default.
   in the working tree (5 files modified vs HEAD `9395cd40`); nothing
   has been pushed. Do not re-apply them — verify with
   `git status` / `git diff` instead.
-- Known minor gaps, not yet decided by the owner: no Open Graph /
-  Twitter Card tags, no `theme-color`, no `robots.txt`, no
-  `sitemap.xml`. Do not add these unasked; the share image is an open
-  question (`apple-touch-icon.png` at 180x180 is the only raster logo
-  and is small for social sharing).
+- Not yet decided by the owner: a share image for link previews and a
+  `theme-color`. Do not add these unasked.
 - The GitHub repo description mentions "residential assisted living
   homes" while the site copy deliberately does not. Intentional, not
   a discrepancy to fix.

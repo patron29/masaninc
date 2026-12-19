@@ -12,8 +12,7 @@ Company website for MASAN Inc. Deliberately generic: the site says nothing about
 ## Tech
 
 Static site, no build step, no framework. Shared stylesheet at `/styles.css`.
-The MASAN logo is embedded in the stylesheet as a base64 data URI, so there
-are no image files to manage.
+The MASAN logo is `logo.png`, used as a background image by the stylesheet.
 
 ## Deploy
 

@@ -58,7 +58,7 @@ All five must return `200`. Before submitting any change, run the full
 manual checklist in `CONTRIBUTING.md` ("Checks to run before submitting"):
 all pages + `/styles.css` return 200, exactly one `aria-current="page"`
 per page, no new external links or `<img>` tags, copy still generic,
-logo data URI appears exactly once if `styles.css` changed.
+`/logo.png` appears exactly once if `styles.css` changed.
 
 Deploy is `push to main` (Vercel auto-deploys to masaninc.com) — but
 **never push unless the task explicitly says to.**

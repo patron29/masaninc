@@ -48,8 +48,8 @@ All five should return `200`.
    footer are copied by hand on all four pages — a header/footer change
    goes on all four pages in the same commit.
 2. Run the verification checklist in `AGENTS.md` (all pages load, one
-   `aria-current="page"` per page, copy still generic, logo data URI
-   still appears exactly once if you touched `styles.css`).
+   `aria-current="page"` per page, copy still generic, `/logo.png` still
+   used exactly once if you touched `styles.css`).
 3. Commit on a branch; see `CONTRIBUTING.md` for branch/commit
    conventions.
 
