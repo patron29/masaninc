@@ -30,10 +30,8 @@ named with it.
   CSS, no preprocessor, no minification. Sections in order: base/reset,
   Header, logo rules, Hero, Sections, Cards, Approach / belief list,
   CTA band, Contact, Footer (file: `docs/ARCHITECTURE.md`).
-- There are zero `<img>` tags. The logo is a CSS background image: one
-  base64 PNG data URI in the shared `.brand-logo, .hero-logo` rule in
-  `styles.css`. Never duplicate the URI (file: `styles.css`, verified
-  single occurrence).
+- There are zero `<img>` tags. The logo is a CSS background image: `/logo.png`
+  in the shared `.brand-logo, .hero-logo` rule in `styles.css`. Never embed it.
 
 ## Domain conventions
 
@@ -44,8 +42,8 @@ Each convention below is enforced with the file evidence named:
   (evidence: `index.html` header nav; check with
   `grep -c "aria-current"` — each page prints `1`).
 - **Logo sizes:** `.brand-logo` is 52 x 43 px (header); `.hero-logo`
-  is 190 x 157 px (hero). Size rules live in each class; the data URI
-  lives only in the shared rule (evidence: `styles.css`).
+  is 190 x 157 px (hero). Size rules live in each class; `/logo.png`
+  is set only in the shared rule (evidence: `styles.css`).
 - **No dead CSS:** if a component leaves the HTML, its CSS leaves in
   the same change (evidence: team selectors `.team-grid`, `.team-card`,
   `.avatar`, `.btn-ghost` deleted Dec 5, 2026 — do not restore them).

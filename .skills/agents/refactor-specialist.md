@@ -25,7 +25,7 @@ re-architect, add tooling, or migrate anything as a side effect (per
 - [ ] Header/footer markup stays identical across all four pages.
 - [ ] Nav keeps exactly one `class="active"` + `aria-current="page"`
   link per page; all links stay root-relative.
-- [ ] Logo data URI still appears exactly once in the shared
+- [ ] `/logo.png` still appears exactly once in the shared
   `.brand-logo, .hero-logo` rule; logo sizes unchanged.
 - [ ] Page routes unchanged (`/`, `/about/`, `/services/`, `/contact/`)
   unless the task is a route change — call that out explicitly.

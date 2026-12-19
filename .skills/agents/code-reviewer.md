@@ -22,7 +22,7 @@ or deploy-adjacent changes.
 - [ ] Every page's nav links to all four pages; exactly one
   `aria-current="page"` per page — report each file's `grep -c` result.
 - [ ] Copy still generic — report the generic-copy `grep` result.
-- [ ] If `styles.css` changed, the logo data URI appears exactly once.
+- [ ] If `styles.css` changed, `/logo.png` appears exactly once.
 - [ ] If a setup step changed, `docs/SETUP.md` was updated in the same
   change; if a convention changed, `AGENTS.md` and `SKILLS.md` too.
 
