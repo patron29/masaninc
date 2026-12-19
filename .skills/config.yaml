@@ -1,59 +1,152 @@
-# masaninc — .skills system config.
-# Every value below traces to a real repo file (see `sources`).
+# .skills/config.yaml — workspace, API and model configuration, and the index
+# of everything the agent system contains.
+#
+# Checked by: python3 .skills/scripts/validate.py
+# Format: a plain subset of YAML (see .skills/README.md, "The config file").
+# Quote any value that contains ": ", starts with a symbol, or looks like a
+# date, a time or yes/no.
 
-project: masaninc
-version: 0.1.0
-root_index: SKILLS.md
-config: .skills/config.yaml
+schema_version: 2
 
-sources:
-  - SKILLS.md
-  - CONTRIBUTING.md
-  - README.md
-  - AGENTS.md
-  - docs/ARCHITECTURE.md
-  - docs/SETUP.md
-  - .muse/skills/masaninc/SKILL.md
-  # No manifest exists: no package.json, no build config, no test config,
-  # no lint config, no vercel.json (Vercel is dashboard-configured).
+# --- The scaffold itself -----------------------------------------------------
+scaffold:
+  name: agentic-scaffold
+  version: 2.2.0
+  # template: this is the scaffold, waiting to be installed into a project.
+  # adopted:  this is a real project. No placeholder or example may remain.
+  mode: adopted
+  adopted_on: "2026-12-19"
+  adopted_from_version: "2.2.0"
 
-paths:
+# --- Workspace ---------------------------------------------------------------
+workspace:
+  name: "MASAN Inc. website"
+  slug: "masaninc"
+  description: "Company website of MASAN Inc., four plain pages"
+  stack: "hand-written HTML and one CSS file, with no framework, build step or JavaScript"
+  owner: "the repository owner"
+  default_branch: main
+  # The one file every assistant reads first.
+  entry_point: SKILLS.md
+  source_dirs: [about, contact, services]
+  test_dirs: []
+
+# --- Assistants --------------------------------------------------------------
+# Each assistant reads its own adapter file, which sends it to the entry
+# point. Skills and agents are copied from .skills/ into the folders named
+# here, which that assistant searches: run python3 .skills/scripts/sync.py after editing one.
+# Set enabled to false for an assistant the project does not use, then delete
+# its adapter file and copied folders.
+assistants:
+  claude:
+    enabled: true
+    adapter: CLAUDE.md
+    skills_dir: .claude/skills
+    agents_dir: .claude/agents
+  gemini:
+    enabled: true
+    adapter: GEMINI.md
+  agents_md:
+    enabled: true
+    adapter: AGENTS.md
+
+# --- API ---------------------------------------------------------------------
+# NAMES of the environment variables that hold credentials. Never values.
+# Every name here must also appear in .env.example with an empty value.
+api:
+  credential_env_vars: []
+
+# --- Models ------------------------------------------------------------------
+# Which model to use for which kind of work. Leave a role empty to use the
+# assistant's own default. Pin an exact model id only when a task needs
+# repeatable behaviour, and note the date you checked the id still exists.
+models:
+  default: ""
+  # A review is worth more from a different model than the one that wrote
+  # the change.
+  review: ""
+  # Bulk, low-risk work such as searches and mechanical edits.
+  fast: ""
+
+# --- Registry ----------------------------------------------------------------
+# Everything listed here must exist, and every rule, agent, prompt and skill
+# on disk must be listed here and linked from the entry point.
+registry:
   rules:
-    - .skills/rules/coding-standards.md
-    - .skills/rules/testing-guidelines.md
-    - .skills/rules/security-rules.md
+    - path: .skills/rules/agent-conduct.md
+      prefix: AC
+    - path: .skills/rules/coding-standards.md
+      prefix: CS
+    - path: .skills/rules/testing-guidelines.md
+      prefix: TG
+    - path: .skills/rules/security-rules.md
+      prefix: SEC
+    - path: .skills/rules/documentation.md
+      prefix: DOC
   agents:
     - .skills/agents/code-reviewer.md
-    - .skills/agents/test-generator.md
-    - .skills/agents/refactor-specialist.md
     - .skills/agents/security-auditor.md
   prompts:
     - .skills/prompts/adr-generator.prompt.md
     - .skills/prompts/bug-analysis.prompt.md
-    - .skills/prompts/skills/masaninc.md
+    - .skills/prompts/session-handoff.prompt.md
+    - .skills/prompts/session-resume.prompt.md
+  skills:
+    - .skills/prompts/skills/skill-authoring
+    - .skills/prompts/skills/verify-change
+    - .skills/prompts/skills/dependency-upgrade
   docs:
-    - SKILLS.md
-    - CONTRIBUTING.md
     - README.md
-    - AGENTS.md
+    - CONTRIBUTING.md
+    - CHANGELOG.md
     - docs/ARCHITECTURE.md
     - docs/SETUP.md
-    # No CHANGELOG.md, no docs/adr/, no architecture/guides/runbooks dirs.
+    - docs/adr/README.md
+    - docs/adr/template.md
+    - docs/runbooks/handoffs/README.md
+    - docs/runbooks/handoffs/template.md
 
+# --- Commands ----------------------------------------------------------------
+# The exact command lines. SKILLS.md must show each gate command exactly as
+# written here. Use "" for a command the project does not have.
+commands:
+  install: ""
+  dev: "python3 -m http.server 8000"
+  test: ""
+  lint: ""
+  build: ""
+  skills: python3 .skills/scripts/validate.py
+
+# Every gate must pass before a change is submitted. Each names a command above.
 gates:
-  # Manual gate: no automated test, build, or lint command exists.
-  # All must pass before submitting (CONTRIBUTING.md).
-  - command: python3 -m http.server 8000 + curl / /about/ /services/ /contact/ /styles.css
-    note: local preview; all five URLs must return HTTP 200 (docs/SETUP.md)
-  - command: grep -c "aria-current" index.html about/index.html services/index.html contact/index.html
-    note: each file must print 1 — exactly one active nav link per page
-  - command: grep -riE "residential assisted|RAL|caregiver|resident|Arizona|assisted living" --include="*.html" .
-    note: zero real hits — copy stays generic ("General" on contact page is a false positive)
-  - command: grep -c "data:image" styles.css
-    note: must print 1 when styles.css changed — logo data URI appears exactly once
+  - skills
 
-schedules: [] # no scheduled jobs; static site with no backend.
+# --- Protected paths ---------------------------------------------------------
+# Files an agent must not change without the stated condition. Check this list
+# before every edit (rule AC-03).
+protected:
+  - path: docs/adr/0001-record-architecture-decisions.md
+    rule: Accepted decision records are never edited. Write a new record that supersedes it.
+  # The pages speak for a company. Their wording is the owner's.
+  - path: index.html
+    rule: Wording stays general (CS-20). Change text only to what the owner asked for.
+  - path: about/index.html
+    rule: States facts about the company. Change text only to what the owner
+      supplied; the wording stays general (CS-20).
+  - path: services/index.html
+    rule: Says what the company offers. Same condition as about/index.html.
+  - path: contact/index.html
+    rule: Holds the public contact address. Same condition as about/index.html.
 
-protected: [] # no path is fully off-limits; the binding restrictions are
-  # content prohibitions in CONTRIBUTING.md ("What not to change"):
-  # generic copy, no team page, no backend, no secrets, no invented deploy config.
+# --- Validation --------------------------------------------------------------
+validation:
+  # Longest each kind of file may be, in lines. The entry point is read at the
+  # start of every session, so it stays short and links out.
+  max_lines:
+    entry_point: 150
+    rule: 100
+    agent: 120
+    prompt: 100
+    skill: 200
+  # keep-a-changelog, or none if releases are recorded another way.
+  changelog: keep-a-changelog

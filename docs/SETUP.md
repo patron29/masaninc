@@ -47,20 +47,20 @@ All five should return `200`.
 1. Edit the HTML page(s) and/or `styles.css`. Remember: the header and
    footer are copied by hand on all four pages — a header/footer change
    goes on all four pages in the same commit.
-2. Run the verification checklist in `AGENTS.md` (all pages load, one
-   `aria-current="page"` per page, copy still generic, `/logo.png` still
-   used exactly once if you touched `styles.css`).
+2. Run the checks in [CONTRIBUTING.md](../CONTRIBUTING.md).
 3. Commit on a branch; see `CONTRIBUTING.md` for branch/commit
    conventions.
 
 ## Deploy flow
 
 1. Push to `main`. That is the whole deploy: Vercel auto-deploys every
-   push to `main` to https://masaninc.com.
-2. There is no staging environment, no build step, and no preview gate
-   beyond local serving — verify locally before pushing.
+   push to `main` to https://www.masaninc.com.
+2. There is no build step. A pull request gets a preview address from Vercel;
+   check it there before merging.
 3. **Do not push unless the owner has asked for a deploy.** Local
    changes only by default.
+4. To take a change back, revert it on `main` (`git revert <commit>`). That is
+   a deploy too, so the owner decides.
 
 ## Accounts needed (only for deploys)
 

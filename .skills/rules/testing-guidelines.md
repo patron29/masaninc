@@ -1,55 +1,74 @@
-# Testing guidelines — masaninc
+# Testing guidelines
 
-There is no test suite, no test runner, and no linter in this repo.
-Verification is the manual gate below, from `AGENTS.md`,
-`CONTRIBUTING.md`, and `docs/SETUP.md`.
+What a change must prove before it is submitted, and how tests are written
+here so that a green run means something.
 
-## Test placement (required)
+## What every change needs
 
-- No test files exist and none are expected. Do not add a test runner,
-  assertion library, or CI harness unasked — the static setup is a
-  deliberate owner choice; new tooling needs an owner decision first.
-- Every change ships with the manual gate in the "Baseline" section
-  run and reported, in the same change.
+- **TG-01** — A change in behaviour ships with a test, in the same change,
+  that fails without it.
+- **TG-02** — A bug fix starts with a test that reproduces the bug. Watch it
+  fail, then fix the code, then watch it pass.
+- **TG-03** — Prove that a new test can fail. Run it against the old code,
+  or break the new code on purpose, and confirm the test notices. A test
+  that cannot fail is worse than no test.
+- **TG-04** — Never delete, skip or weaken a test to get a green run (see
+  AC-12). A skipped test carries, on the line beside it, the reason, who
+  approved it and where it is tracked.
 
-## Runner setup and available mocks
+## What to test
 
-- No runner, no runner config, no mocks, no coverage tool. The only
-  verification tooling is a static file server plus `curl` and `grep`:
-  `python3 -m http.server 8000`, the five `curl` checks, and the
-  `grep -c` checks (files: `docs/SETUP.md`, `CONTRIBUTING.md`).
+- **TG-05** — Test behaviour through the interface callers use. Do not
+  assert on private functions, internal call order or log lines.
+- **TG-06** — Cover the ways it goes wrong, not only the way it goes right:
+  invalid input, missing permission, not found, conflict, timeout, partial
+  failure, and the same request arriving twice.
+- **TG-07** — Test the edges of every range: empty, one, the maximum, one
+  past the maximum; the first and last day; zero and negative amounts.
+- **TG-08** — A change to anything that moves money, deletes data or grants
+  access needs a test for the failure in the middle: what state is left when
+  step two of three fails?
 
-## What to cover per area
+## How to write them
 
-- Pages: all four pages (`/`, `/about/`, `/services/`, `/contact/`)
-  plus `/styles.css` return HTTP 200 from a local server.
-- Nav: every page's nav links to all four pages; exactly one nav link
-  per page carries `aria-current="page"` (the current page).
-- Links/images: no new external links and no new `<img>` tags, unless
-  the change is deliberately about the logo approach.
-- Copy: still generic — grep for `residential assisted|RAL|caregiver|
-  resident|Arizona|assisted living` shows zero real hits (the word
-  "General" on the contact page contains "ral" and is a false positive).
-- CSS: if `styles.css` changed, `/logo.png` appears exactly once
-  (`grep -c "logo.png" styles.css` prints `1`); no dead selectors remain.
+- **TG-09** — Tests are deterministic. No real network, no real clock, no
+  randomness without a seed, no dependence on the order tests run in or on
+  what another test left behind.
+- **TG-10** — Replace only what you do not own: the network, time, payment
+  and email providers. Prefer a small fake that behaves like the real thing
+  over a mock that records calls. Whatever a fake returns must match what
+  the real service returns, including its error shape.
+- **TG-11** — Name a test for the behaviour and the condition: "declines the
+  booking when the card hold has lapsed", not "test capture 3".
+- **TG-12** — One reason to fail per test. Arrange, act, assert, in that
+  order, with the assertion on the outcome that matters.
+- **TG-13** — Test data is invented. Never real customer data, never a real
+  credential, never production identifiers.
 
-## Baseline
+## Kinds of tests
 
-- No automated suite exists, so there is no pass/fail baseline to keep
-  green. The standing equivalent, spot-checked Dec 12, 2026: zero
-  `<img>` tags; `aria-current` exactly once per page on all four pages;
-  `styles.css` about 5 KB with exactly one `logo.png` occurrence.
-- Run the full manual gate before submitting — all five checks above
-  must pass. There is nothing to delete or skip to make a suite pass.
+- **TG-14** — A unit test exercises one module with its neighbours faked.
+  An integration test runs real modules together across a whole flow.
+  Critical flows have at least one integration test, because unit tests with
+  canned answers cannot see how modules disagree.
+- **TG-15** — Extend the existing test harness. Do not add a second
+  framework, runner or style of fake without a decision record.
 
-## Integration tests
+## Running and reporting
 
-- None exist. The closest equivalent is serving the folder locally and
-  loading every page in a browser, per `docs/SETUP.md`. Do not add a
-  second verification harness; extend this checklist instead.
+- **TG-16** — Run the whole suite before submitting, not only the tests you
+  touched.
+- **TG-17** — Report the real numbers: how many ran, passed, failed and were
+  skipped. A failure that predates your change is named, not hidden (see
+  AC-13).
+- **TG-18** — Coverage is a floor, not a goal. Do not write tests that
+  execute code without asserting anything in order to raise a number.
 
-## Skipped-test policy
+## This project's test setup
 
-- Not applicable: no tests exist, so there is nothing to skip. If a
-  manual check cannot be run for a change, say which one and why in
-  the change report rather than silently omitting it.
+- **TG-19** — There are no automated tests, and a test tool is the owner's
+  decision. For a page change, "test" above means the manual checks under
+  "Checks to run before submitting" in [CONTRIBUTING.md](../../CONTRIBUTING.md).
+  Run them all and report each result.
+- **TG-20** — A change to the layout or styles is also checked by eye, on all
+  four pages, at phone and desktop width.

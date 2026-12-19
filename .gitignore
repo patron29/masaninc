@@ -1,2 +1,10 @@
 .DS_Store
 .vercel
+
+# Local settings, never committed
+.env
+.env.*
+.claude/settings.local.json
+
+# Python caches left by the skills validator
+__pycache__/

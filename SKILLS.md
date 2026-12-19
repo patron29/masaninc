@@ -1,91 +1,99 @@
-# SKILLS.md — masaninc skills system index
+# MASAN Inc. website
 
-MASAN Inc. company website (static HTML + CSS, no framework, no build step, no backend). Live at https://masaninc.com.
-Start here, then read the rules in `.skills/rules/` before editing.
-Think of this file as the table of contents: the entry point to
-everything an agent needs for this repo.
+Company website of MASAN Inc.: four plain pages in hand-written HTML with one
+CSS file. No framework, build step or JavaScript. Live at
+https://www.masaninc.com. Open questions go to the repository owner.
 
-## What `.skills/` holds
+- **The wording is deliberately general.** Read
+  [what not to change](CONTRIBUTING.md#what-not-to-change) before touching any text.
+- **`main` is the live site.** Push to `main` only when the owner asks for a
+  deploy.
 
-- [`.skills/config.yaml`](.skills/config.yaml) — system config: project and
-  version, inventory of rules/agents/prompts paths, pre-submit gates,
-  schedules, and protected paths.
-- [`.skills/rules/`](.skills/rules) — always-on working rules (see below).
-- [`.skills/agents/`](.skills/agents) — task agents:
-  - [code-reviewer](.skills/agents/code-reviewer.md) — review gate
-  - [test-generator](.skills/agents/test-generator.md) — verification author (manual gate; no test runner exists)
-  - [refactor-specialist](.skills/agents/refactor-specialist.md) — safe refactors
-  - [security-auditor](.skills/agents/security-auditor.md) — security checklist audit
-- [`.skills/prompts/`](.skills/prompts) — reusable prompts:
-  - [adr-generator](.skills/prompts/adr-generator.prompt.md) — draft a new ADR
-  - [bug-analysis](.skills/prompts/bug-analysis.prompt.md) — diagnose a bug
-  - [masaninc](.skills/prompts/skills/masaninc.md) — project-level skill playbook
+This file is the entry point for AI coding assistants: the table of
+contents for everything needed to work in this repository. It links; the
+detail lives in the files it points to. Read it first, every session.
 
-## How rules, agents, and prompts are used
+## At the start of every session
 
-- **Rules** apply to every change: follow
-  [coding-standards](.skills/rules/coding-standards.md),
-  [testing-guidelines](.skills/rules/testing-guidelines.md), and
-  [security-rules](.skills/rules/security-rules.md) before editing, and
-  re-check the content prohibitions in `CONTRIBUTING.md` before submitting.
-- **Agents** are picked per task: a copy or layout change gets code-reviewer;
-  cleanup gets refactor-specialist; any new link, contact detail, or
-  deploy-adjacent edit gets security-auditor; every change follows the
-  manual verification gate in test-generator (no automated suite exists).
-  Open the agent file, follow its checklist, and report in its output format.
-- **Prompts** are copy-in starters for recurring jobs: fill the variables
-  at the top of the prompt file, then run its steps in order.
+1. Read [agent conduct](.skills/rules/agent-conduct.md), unless it is
+   already loaded, and the rule files below that cover your change before
+   you make it.
+2. Before editing a file, check `protected` in
+   [.skills/config.yaml](.skills/config.yaml).
+3. If this work was started in an earlier session, find its handoff in
+   [docs/runbooks/handoffs/](docs/runbooks/handoffs/README.md) and use the
+   [session-resume](.skills/prompts/session-resume.prompt.md) prompt.
 
-## Exact commands
-
-There is no install, build, test, or lint command — none exist
-(per `AGENTS.md` and `docs/SETUP.md`). The only verification is serving
-the folder locally:
+## Commands
 
 ```bash
-python3 -m http.server 8000   # serve the repo root at http://localhost:8000/
+# Run the project locally, at http://localhost:8000
+python3 -m http.server 8000
+
+# Gates: every one must pass before a change is called done
+python3 .skills/scripts/validate.py
 ```
 
-```bash
-curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8000/
-curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8000/about/
-curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8000/services/
-curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8000/contact/
-curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8000/styles.css
-```
+There are no automated tests of the pages. The manual checks in
+[CONTRIBUTING.md](CONTRIBUTING.md#checks-to-run-before-submitting) are part of
+finishing a change too.
 
-All five must return `200`. Before submitting any change, run the full
-manual checklist in `CONTRIBUTING.md` ("Checks to run before submitting"):
-all pages + `/styles.css` return 200, exactly one `aria-current="page"`
-per page, no new external links or `<img>` tags, copy still generic,
-`/logo.png` appears exactly once if `styles.css` changed.
+Run and report the gates with the
+[verify-change](.skills/prompts/skills/verify-change/SKILL.md) skill. The
+same commands are defined under `commands` and `gates` in
+[.skills/config.yaml](.skills/config.yaml).
 
-Deploy is `push to main` (Vercel auto-deploys to masaninc.com) — but
-**never push unless the task explicitly says to.**
+## Rules: always in force
 
-## Links
+| Rules | Ids | Covers |
+|-------|-----|--------|
+| [Agent conduct](.skills/rules/agent-conduct.md) | `AC` | How an assistant works here: grounding, scope, approvals, honest reporting |
+| [Coding standards](.skills/rules/coding-standards.md) | `CS` | Style, naming, structure, and this project's conventions |
+| [Testing guidelines](.skills/rules/testing-guidelines.md) | `TG` | What a change must prove, and how tests are written |
+| [Security rules](.skills/rules/security-rules.md) | `SEC` | Secrets, input, access control, and this project's controls |
+| [Documentation rules](.skills/rules/documentation.md) | `DOC` | What gets written down, where, and how it stays true |
 
-Rules:
+## Agents: specialist roles
 
-- [coding-standards](.skills/rules/coding-standards.md)
-- [testing-guidelines](.skills/rules/testing-guidelines.md)
-- [security-rules](.skills/rules/security-rules.md)
+Run one in a fresh session, or as a subagent, and give it the work rather
+than your opinion of the work.
 
-Agents and prompts:
+| Agent | Use it to |
+|-------|-----------|
+| [code-reviewer](.skills/agents/code-reviewer.md) | Review a diff before it is submitted |
+| [security-auditor](.skills/agents/security-auditor.md) | Look for vulnerabilities, leaked secrets and risky dependencies |
 
-- [code-reviewer](.skills/agents/code-reviewer.md)
-- [test-generator](.skills/agents/test-generator.md)
-- [refactor-specialist](.skills/agents/refactor-specialist.md)
-- [security-auditor](.skills/agents/security-auditor.md)
-- [adr-generator](.skills/prompts/adr-generator.prompt.md)
-- [bug-analysis](.skills/prompts/bug-analysis.prompt.md)
-- [masaninc project skill](.skills/prompts/skills/masaninc.md)
+## Prompts: task starters
 
-Repo docs:
+| Prompt | Use it to |
+|--------|-----------|
+| [bug-analysis](.skills/prompts/bug-analysis.prompt.md) | Find the cause of a failure and fix it with a test |
+| [adr-generator](.skills/prompts/adr-generator.prompt.md) | Record a significant decision |
+| [session-handoff](.skills/prompts/session-handoff.prompt.md) | Write down where unfinished work stands |
+| [session-resume](.skills/prompts/session-resume.prompt.md) | Continue from a handoff |
 
-- [SKILLS.md](SKILLS.md) — this index, read first
-- [AGENTS.md](AGENTS.md) — working notes for agents, read before changing anything
-- [CONTRIBUTING.md](CONTRIBUTING.md) — branch/commit rules, pre-submit list
-- [README.md](README.md) — project overview
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — layout, nav, styles, deployment
-- [docs/SETUP.md](docs/SETUP.md) — local preview + deploy flow
+## Skills: procedures loaded when needed
+
+| Skill | Use it when |
+|-------|-------------|
+| [verify-change](.skills/prompts/skills/verify-change/SKILL.md) | Finishing any change |
+| [dependency-upgrade](.skills/prompts/skills/dependency-upgrade/SKILL.md) | Updating packages or answering a security advisory |
+| [skill-authoring](.skills/prompts/skills/skill-authoring/SKILL.md) | Adding or changing a rule, agent, prompt or skill |
+
+## Documents
+
+| Read | For |
+|------|-----|
+| [README.md](README.md) | What the project is and how to run it |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the pages, styles and logo fit together |
+| [docs/SETUP.md](docs/SETUP.md) | Previewing a change and going live |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | The manual checks, and what not to change |
+| [CHANGELOG.md](CHANGELOG.md) | What changed, release by release |
+| [docs/adr/](docs/adr/README.md) | Why significant decisions were made |
+| [docs/runbooks/handoffs/](docs/runbooks/handoffs/README.md) | Where unfinished work stands |
+
+## Keeping this system working
+
+How the pieces fit, how to add to them, and what each validator check means
+is in [.skills/README.md](.skills/README.md). After changing anything under
+`.skills/`, run `python3 .skills/scripts/sync.py` and then the validator.
