@@ -15,3 +15,5 @@ Changed, Deprecated, Removed, Fixed or Security.
   entry point for AI coding assistants, the rules, agents, prompts and
   skills under `.skills/`, the `docs/` tree, adapters for each assistant,
   and a validator that checks the whole system is consistent.
+- `.vercelignore`, which keeps the working notes and tooling off the live
+  site: every `.md` file, `docs/` and everything whose name starts with a dot.

@@ -1,0 +1,5 @@
+# The site root is served as it is, so anything not listed here goes public.
+# Working notes and tooling stay out of the deployment.
+/.*
+/docs
+*.md

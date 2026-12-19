@@ -117,8 +117,9 @@ and no third-party service involved.
 
 Vercel serves the repo as-is. Push to `main` triggers an automatic
 deploy to www.masaninc.com. Because there is no build
-step, what is in the repo is exactly what is served — a bad commit is
-live within moments. Check locally and on the pull request's preview before
+step, what is in the repo is exactly what is served, except what
+`.vercelignore` keeps out (notes, `docs/`, dot folders). A new file outside
+those is public, and a bad commit is live within moments. Check locally and on the pull request's preview before
 merging. See
 `docs/SETUP.md` for the flow.
 
