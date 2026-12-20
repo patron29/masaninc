@@ -9,6 +9,11 @@ Changed, Deprecated, Removed, Fixed or Security.
 
 ## [Unreleased]
 
+### Changed
+
+- New look for all four pages: green opening block with the logo in white,
+  larger text, and a menu that is easier to tap. The wording is unchanged.
+
 ### Added
 
 - The agent system from agentic-scaffold 2.2.0: `SKILLS.md` as the single
