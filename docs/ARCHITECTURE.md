@@ -56,7 +56,7 @@ copied verbatim into all four pages by hand.
 - All internal links are root-relative (`/`, `/about/`, `/services/`,
   `/contact/`, `/styles.css`), so pages work at any depth.
 - In-page calls to action are plain links: Home links to `/services/`
-  ("What we do") and `/contact/` ("Get in touch"); About and Services
+  ("See our services") and `/contact/` ("Get in touch"); About and Services
   link to `/contact/`.
 
 Consequence: any header, footer, or nav change must be applied to all

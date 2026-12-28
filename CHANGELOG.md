@@ -11,6 +11,8 @@ Changed, Deprecated, Removed, Fixed or Security.
 
 ### Changed
 
+- The home page's first button says "See our services". It repeated the heading
+  below it.
 - The green block at the top of the home page no longer shows the logo, which is
   already in the header.
 - Shorter, plainer wording on the home, About and Services pages.
