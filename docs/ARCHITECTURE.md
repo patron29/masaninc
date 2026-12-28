@@ -1,4 +1,4 @@
-# Architecture — MASAN Inc. website
+# Architecture: MASAN Inc. website
 
 ## Overview
 
@@ -10,7 +10,7 @@ variables. The entire site is the files in this repo.
 - Live: https://www.masaninc.com (`masaninc.com` redirects there)
 - Repo: `patron29/masaninc`, default branch `main`
 - Hosting: Vercel (no framework preset, no build command, no output
-  directory, no env vars; configured in the Vercel dashboard — there
+  directory, no env vars; configured in the Vercel dashboard. There
   is no `vercel.json` in the repo)
 
 ## Folder / page layout
@@ -61,7 +61,7 @@ copied verbatim into all four pages by hand.
 
 Consequence: any header, footer, or nav change must be applied to all
 four pages in the same commit, or the pages drift apart. There is no
-automated check for this — it is a manual discipline (see the checks in
+automated check for this. It is a manual discipline (see the checks in
 [CONTRIBUTING.md](../CONTRIBUTING.md)).
 
 ## How shared styles work
@@ -95,7 +95,7 @@ keep only their own size/margin rules. It used to be embedded
 in the stylesheet, which made every page wait for it. The five favicon files
 (`favicon.svg`, `favicon.ico`, `favicon-16x16.png`,
 `favicon-32x32.png`, `apple-touch-icon.png`) are separate raster/vector
-assets referenced by `<link>` tags on every page — they are not the
+assets referenced by `<link>` tags on every page. They are not the
 CSS logo.
 
 ### Dead CSS policy

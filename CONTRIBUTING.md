@@ -2,13 +2,13 @@
 
 This is a small static site (HTML + CSS, no build step, hosted on Vercel).
 Contributions are welcome, but the site's copy rules are strict and
-deliberate — read the "What not to change" section before you start. The
+deliberate. Read the "What not to change" section before you start. The
 numbered rules are in [`.skills/rules/`](.skills/rules); AI assistants start at
 [SKILLS.md](SKILLS.md).
 
 ## Getting started
 
-1. Clone the repo and serve it locally — see `docs/SETUP.md`. You need
+1. Clone the repo and serve it locally. See `docs/SETUP.md`. You need
    nothing beyond a browser and any static file server (for example
    `python3 -m http.server`).
 2. Work on a branch. Do not commit directly to `main` unless the owner
@@ -68,7 +68,7 @@ These are owner instructions, not oversights. Do not "fix" them.
 - **Do not re-add a team page.** The team page was removed
   (commit `8a3f3a8`). Do not add a team page, staff names, partner
   names, or team CSS (`.team-grid`, `.team-card`, `.avatar` were
-  deleted Dec 5, 2026 — do not restore them).
+  deleted Dec 5, 2026. Do not restore them).
 - **Do not add a backend, form, or JavaScript framework.** Contact is
   email only (`info@masaninc.com`). The static setup is deliberate.
 - **Do not add secrets or environment variables.** There are none in
@@ -77,7 +77,7 @@ These are owner instructions, not oversights. Do not "fix" them.
   `.brand-logo, .hero-logo` rule in `styles.css`.
 - **Do not change the deployment setup in the repo.** There is no
   `vercel.json` and no build config; Vercel is configured in the
-  dashboard. If a deploy change is needed, say so — do not invent
+  dashboard. If a deploy change is needed, say so. Do not invent
   config files.
 
 ## Style notes

@@ -1,4 +1,4 @@
-# Setup — MASAN Inc. website
+# Setup: MASAN Inc. website
 
 ## Prerequisites
 
@@ -11,7 +11,7 @@ preview the site locally.
 - Any static file server. `python3 -m http.server` works; so does
   opening `index.html` directly in a browser (note: opening files
   directly uses `file://` URLs, which can behave differently from
-  served pages — prefer the local server for verification).
+  served pages, prefer the local server for verification).
 
 ## Preview locally
 
@@ -23,10 +23,10 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000/ and visit:
 
-- http://localhost:8000/ — Home
-- http://localhost:8000/about/ — About
-- http://localhost:8000/services/ — Services
-- http://localhost:8000/contact/ — Contact
+- Home: http://localhost:8000/
+- About: http://localhost:8000/about/
+- Services: http://localhost:8000/services/
+- Contact: http://localhost:8000/contact/
 
 Stop the server with `Ctrl+C` when done.
 
@@ -45,7 +45,7 @@ All five should return `200`.
 ## Making a change
 
 1. Edit the HTML page(s) and/or `styles.css`. Remember: the header and
-   footer are copied by hand on all four pages — a header/footer change
+   footer are copied by hand on all four pages. A header/footer change
    goes on all four pages in the same commit.
 2. Run the checks in [CONTRIBUTING.md](../CONTRIBUTING.md).
 3. Commit on a branch; see `CONTRIBUTING.md` for branch/commit
@@ -66,7 +66,7 @@ All five should return `200`.
 
 - GitHub access to `patron29/masaninc` (to push).
 - Vercel access (for the project/domain settings, configured in the
-  Vercel dashboard — there is no deploy config in the repo).
+  Vercel dashboard. There is no deploy config in the repo).
 
 No other accounts, keys, or secrets are involved. There is nothing to
 configure locally: no `.env` file, no env vars, no credentials.
