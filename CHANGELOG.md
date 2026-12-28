@@ -11,6 +11,8 @@ Changed, Deprecated, Removed, Fixed or Security.
 
 ### Changed
 
+- The green block at the top of the home page no longer shows the logo, which is
+  already in the header.
 - Shorter, plainer wording on the home, About and Services pages.
 - New look for all four pages: green opening block with the logo in white,
   larger text, and a menu that is easier to tap. The wording is unchanged.

@@ -73,8 +73,8 @@ These are owner instructions, not oversights. Do not "fix" them.
   email only (`info@masaninc.com`). The static setup is deliberate.
 - **Do not add secrets or environment variables.** There are none in
   this repo and none should ever be added.
-- **Do not embed the logo in the stylesheet.** `/logo.png` is used once, in the shared
-  `.brand-logo, .hero-logo` rule in `styles.css`.
+- **Do not embed the logo in the stylesheet.** `/logo.png` is used once, in the
+  `.brand-logo` rule in `styles.css`.
 - **Do not change the deployment setup in the repo.** There is no
   `vercel.json` and no build config; Vercel is configured in the
   dashboard. If a deploy change is needed, say so. Do not invent

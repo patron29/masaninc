@@ -88,6 +88,6 @@ project records its own conventions.
   `<head>` of an existing page, a menu link on every page and a line in
   `sitemap.xml`.
 - **CS-26** — There are no `<img>` tags. The logo is `logo.png`, named once in
-  `styles.css` in the `.brand-logo, .hero-logo` rule. Do not embed it in the
+  `styles.css` in the `.brand-logo` rule. Do not embed it in the
   stylesheet: that held up every page.
 - **CS-27** — When a part leaves the HTML, its CSS leaves in the same change.
