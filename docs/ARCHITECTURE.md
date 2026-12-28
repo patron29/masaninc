@@ -82,16 +82,15 @@ per-page stylesheet.
 
 There are zero `<img>` tags anywhere in the site. The MASAN logo is a
 CSS background image, `/logo.png`, loaded in one
-shared rule:
+rule:
 
 ```css
-.brand-logo, .hero-logo {
-  /* background-image (/logo.png), size, repeat, position */
+.brand-logo {
+  /* width, height, background (/logo.png: position, size, repeat) */
 }
 ```
 
-`.brand-logo` (header, 52 x 43 px) and `.hero-logo` (hero, 190 x 157 px)
-keep only their own size/margin rules. It used to be embedded
+It shows in the header only (58 x 48 px), on every page. It used to be embedded
 in the stylesheet, which made every page wait for it. The five favicon files
 (`favicon.svg`, `favicon.ico`, `favicon-16x16.png`,
 `favicon-32x32.png`, `apple-touch-icon.png`) are separate raster/vector
