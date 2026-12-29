@@ -11,6 +11,8 @@ Changed, Deprecated, Removed, Fixed or Security.
 
 ### Changed
 
+- The home page shows the logo's signature. On a wide screen headings sit beside their text,
+  and on a phone the logo and the menu share one row.
 - The home page's first button says "See our services". It repeated the heading
   below it.
 - The green block at the top of the home page no longer shows the logo, which is
