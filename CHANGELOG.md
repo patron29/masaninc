@@ -30,3 +30,7 @@ Changed, Deprecated, Removed, Fixed or Security.
   and a validator that checks the whole system is consistent.
 - `.vercelignore`, which keeps the working notes and tooling off the live
   site: every `.md` file, `docs/` and everything whose name starts with a dot.
+
+### Security
+
+- Browsers are told what each page may load, and other sites can no longer show it in a frame.
