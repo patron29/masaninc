@@ -23,6 +23,7 @@ Changed, Deprecated, Removed, Fixed or Security.
 
 ### Added
 
+- Links to the site show a picture when shared.
 - The agent system from agentic-scaffold 2.2.0: `SKILLS.md` as the single
   entry point for AI coding assistants, the rules, agents, prompts and
   skills under `.skills/`, the `docs/` tree, adapters for each assistant,
