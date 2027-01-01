@@ -57,10 +57,10 @@ All five should return `200`.
    push to `main` to https://www.masaninc.com.
 2. There is no build step. A pull request gets a preview address from Vercel;
    check it there before merging.
-3. **Do not push unless the owner has asked for a deploy.** Local
-   changes only by default.
+3. Merge once the checks pass. Finished work does not wait for the owner to
+   ask for a deploy.
 4. To take a change back, revert it on `main` (`git revert <commit>`). That is
-   a deploy too, so the owner decides.
+   a deploy too.
 
 ## Accounts needed (only for deploys)
 
