@@ -6,8 +6,8 @@ https://www.masaninc.com. Open questions go to the repository owner.
 
 - **The wording is deliberately general.** Read
   [what not to change](CONTRIBUTING.md#what-not-to-change) before touching any text.
-- **`main` is the live site.** Push to `main` only when the owner asks for a
-  deploy.
+- **`main` is the live site.** Merging to `main` deploys it, so merge only
+  once the checks pass.
 
 This file is the entry point for AI coding assistants: the table of
 contents for everything needed to work in this repository. It links; the

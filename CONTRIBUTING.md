@@ -24,7 +24,7 @@ numbered rules are in [`.skills/rules/`](.skills/rules); AI assistants start at
 - Commit messages: short, imperative, present tense, e.g.
   `Add aria-current to active nav links`, `Remove dead team CSS`.
   No emoji, no "WIP" commits on `main`.
-- Push to `main` only when the owner has asked for a deploy. Vercel
+- Merge to `main` once the checks pass. That is a deploy: Vercel
   auto-deploys every push to `main` straight to the live site. A pull request
   gets its own preview address from Vercel.
 
